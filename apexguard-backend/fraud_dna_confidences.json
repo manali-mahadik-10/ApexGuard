@@ -1,0 +1,24 @@
+{
+  "high_velocity_confidence": 6.7,
+  "high_amount_confidence": 4.5,
+  "combined_velocity_amount_confidence": 8.7,
+  "fraud_dna_types": {
+    "SIM_Swap": {
+      "confidence": 8.7,
+      "basis": "IEEE-CIS velocity + amount combined pattern"
+    },
+    "Account_Takeover": {
+      "confidence": 6.7,
+      "basis": "IEEE-CIS C1 velocity column analysis"
+    },
+    "Authorized_Push": {
+      "confidence": 4.5,
+      "basis": "IEEE-CIS TransactionAmt column analysis"
+    }
+  },
+  "metadata": {
+    "total_fraud_cases_analyzed": 20663,
+    "total_transactions": 590540,
+    "dataset": "IEEE-CIS Fraud Detection Dataset"
+  }
+}

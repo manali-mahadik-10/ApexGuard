@@ -1,0 +1,57 @@
+{
+  "legitimate": {
+    "amount_mean": 134.51166457849678,
+    "amount_median": 68.5,
+    "amount_75th": 120.0
+  },
+  "fraudulent": {
+    "amount_mean": 149.2447785897498,
+    "amount_median": 75.0,
+    "amount_75th": 161.0
+  },
+  "product_types": {
+    "C": {
+      "fraud_rate": 11.69,
+      "count": 68519
+    },
+    "H": {
+      "fraud_rate": 4.77,
+      "count": 33024
+    },
+    "R": {
+      "fraud_rate": 3.78,
+      "count": 37699
+    },
+    "S": {
+      "fraud_rate": 5.9,
+      "count": 11628
+    },
+    "W": {
+      "fraud_rate": 2.04,
+      "count": 439670
+    }
+  },
+  "card_types": {
+    "american express": {
+      "fraud_rate": 2.87,
+      "count": 8328
+    },
+    "discover": {
+      "fraud_rate": 7.73,
+      "count": 6651
+    },
+    "mastercard": {
+      "fraud_rate": 3.43,
+      "count": 189217
+    },
+    "visa": {
+      "fraud_rate": 3.48,
+      "count": 384767
+    }
+  },
+  "metadata": {
+    "source": "IEEE-CIS Fraud Detection Dataset",
+    "total_analyzed": 590540,
+    "fraud_rate_real": 3.5
+  }
+}

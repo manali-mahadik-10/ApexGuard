@@ -1,0 +1,44 @@
+{
+  "total_fraud_cases": 20663,
+  "average_fraud_amount": 149.2447785897498,
+  "max_fraud_amount": 5191.0,
+  "min_fraud_amount": 0.292,
+  "median_fraud_amount": 75.0,
+  "replay_transactions": [
+    {
+      "transaction_number": 1,
+      "transaction_id": "TXN02992608",
+      "amount": 48.336,
+      "amount_display": "\u20b948",
+      "card_type": "visa",
+      "product_type": "C",
+      "is_fraud": true,
+      "fraud_confirmed": "YES - Real fraud case from IEEE-CIS dataset",
+      "data_source": "IEEE-CIS Fraud Detection Dataset, Kaggle"
+    },
+    {
+      "transaction_number": 2,
+      "transaction_id": "TXN02992615",
+      "amount": 48.336,
+      "amount_display": "\u20b948",
+      "card_type": "visa",
+      "product_type": "C",
+      "is_fraud": true,
+      "fraud_confirmed": "YES - Real fraud case from IEEE-CIS dataset",
+      "data_source": "IEEE-CIS Fraud Detection Dataset, Kaggle"
+    },
+    {
+      "transaction_number": 3,
+      "transaction_id": "TXN02992617",
+      "amount": 48.336,
+      "amount_display": "\u20b948",
+      "card_type": "visa",
+      "product_type": "C",
+      "is_fraud": true,
+      "fraud_confirmed": "YES - Real fraud case from IEEE-CIS dataset",
+      "data_source": "IEEE-CIS Fraud Detection Dataset, Kaggle"
+    }
+  ],
+  "data_source": "IEEE-CIS Fraud Detection Dataset - Kaggle",
+  "note": "These are REAL fraud transactions from a real dataset"
+}

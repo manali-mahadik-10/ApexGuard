@@ -1,13 +1,15 @@
 import { useState } from 'react'
+import LandingPage from './components/LandingPage'
 import AttackTree from './components/AttackTree'
 import RiskScorer from './components/RiskScorer'
 import SHAPChart from './components/SHAPChart'
 import RuleEngine from './components/RuleEngine'
 import FraudDNA from './components/FraudDNA'
 import FraudReplay from './components/FraudReplay'
+import IndiaHeatmap from './components/IndiaHeatmap'
 import LiveFeed from './components/LiveFeed'
 
-export default function App() {
+function Dashboard() {
   const [view, setView] = useState('analyst')
   const [result, setResult] = useState(null)
 
@@ -31,14 +33,14 @@ export default function App() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{
             width: '42px', height: '42px',
-            background: 'linear-gradient(135deg, #6366f1, #3b82f6)',
+            background: 'linear-gradient(135deg, #2563EB, #1D4ED8)',
             borderRadius: '12px', display: 'flex', alignItems: 'center',
             justifyContent: 'center', fontSize: '22px',
-            boxShadow: '0 4px 15px rgba(99,102,241,0.35)'
-          }}>⚡</div>
+            boxShadow: '0 4px 15px rgba(37,99,235,0.35)'
+          }}>🛡️</div>
           <div>
             <div style={{ fontWeight: 800, fontSize: '20px', color: '#1e293b', letterSpacing: '-0.5px' }}>
-              ApexGuard
+              Apex<span style={{ color: '#2563EB' }}>Guard</span>
             </div>
             <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 600, letterSpacing: '1px' }}>
               UPI FRAUD INTELLIGENCE PLATFORM
@@ -51,20 +53,28 @@ export default function App() {
           background: '#f0fdf4', border: '1px solid #bbf7d0',
           padding: '6px 16px', borderRadius: '99px'
         }}>
-          <div style={{ width: '8px', height: '8px', background: '#22c55e', borderRadius: '50%', animation: 'pulse 2s infinite' }} />
+          <div style={{
+            width: '8px', height: '8px', background: '#22c55e',
+            borderRadius: '50%', animation: 'pulse 2s infinite'
+          }} />
           <span style={{ fontSize: '12px', color: '#16a34a', fontWeight: 700 }}>LIVE MONITORING</span>
         </div>
 
         <div style={{ background: '#f1f5f9', borderRadius: '14px', padding: '5px', display: 'flex', gap: '4px' }}>
-          {[{ key: 'analyst', label: '🔍 Analyst View' }, { key: 'victim', label: '📱 User Warning' }].map(v => (
+          {[
+            { key: 'analyst', label: '🔍 Analyst View' },
+            { key: 'victim', label: '📱 User Warning' }
+          ].map(v => (
             <button key={v.key} onClick={() => setView(v.key)} style={{
               padding: '8px 22px', borderRadius: '10px', border: 'none', cursor: 'pointer',
               background: view === v.key
-                ? (v.key === 'analyst' ? 'linear-gradient(135deg, #6366f1, #3b82f6)' : 'linear-gradient(135deg, #ef4444, #dc2626)')
+                ? (v.key === 'analyst'
+                  ? 'linear-gradient(135deg, #2563EB, #1D4ED8)'
+                  : 'linear-gradient(135deg, #ef4444, #dc2626)')
                 : 'transparent',
               color: view === v.key ? 'white' : '#64748b',
               fontWeight: 700, fontSize: '13px', transition: 'all 0.25s',
-              boxShadow: view === v.key ? '0 4px 12px rgba(99,102,241,0.3)' : 'none'
+              boxShadow: view === v.key ? '0 4px 12px rgba(37,99,235,0.3)' : 'none'
             }}>{v.label}</button>
           ))}
         </div>
@@ -76,11 +86,11 @@ export default function App() {
         padding: '14px 40px', display: 'flex', gap: '48px', alignItems: 'center'
       }}>
         {[
-          { label: 'Transactions Monitored', value: '2,84,731', color: '#6366f1', icon: '📊' },
+          { label: 'Transactions Monitored', value: '5,90,540', color: '#2563EB', icon: '📊' },
           { label: 'Frauds Blocked Today', value: '1,247', color: '#ef4444', icon: '🛑' },
           { label: 'Amount Saved', value: '₹4.2 Cr', color: '#22c55e', icon: '💰' },
-          { label: 'Model Accuracy', value: '94.3%', color: '#3b82f6', icon: '🎯' },
-          { label: 'Data Source', value: 'CERT-In 2024', color: '#f59e0b', icon: '🏛️' },
+          { label: 'Model AUC Score', value: '0.896', color: '#3b82f6', icon: '🎯' },
+          { label: 'Data Source', value: 'IEEE-CIS Real', color: '#f59e0b', icon: '🏛️' },
         ].map(stat => (
           <div key={stat.label} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ fontSize: '22px' }}>{stat.icon}</span>
@@ -105,7 +115,7 @@ export default function App() {
             <RuleEngine triggeredRules={result?.triggered_rules} />
           </div>
 
-          {/* Row 3 — SHAP Chart + Fraud DNA */}
+          {/* Row 3 — SHAP Chart + Fraud DNA — only appears after scoring */}
           {result && (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               <SHAPChart
@@ -122,6 +132,10 @@ export default function App() {
             <FraudReplay />
             <LiveFeed />
           </div>
+
+          {/* Row 5 — India Heatmap full width */}
+          <IndiaHeatmap />
+
         </div>
       )}
 
@@ -138,7 +152,9 @@ export default function App() {
             borderRadius: '24px', padding: '32px', textAlign: 'center'
           }}>
             <div style={{ fontSize: '52px', marginBottom: '12px' }}>
-              {result ? (result.verdict === 'HIGH' ? '🚨' : result.verdict === 'MEDIUM' ? '⚠️' : '✅') : '🔍'}
+              {result
+                ? (result.verdict === 'HIGH' ? '🚨' : result.verdict === 'MEDIUM' ? '⚠️' : '✅')
+                : '🔍'}
             </div>
             <h2 style={{
               fontWeight: 800, fontSize: '22px', margin: '0 0 8px 0',
@@ -147,26 +163,37 @@ export default function App() {
                 : '#64748b'
             }}>
               {result
-                ? (result.verdict === 'HIGH' ? 'HIGH FRAUD RISK' : result.verdict === 'MEDIUM' ? 'SUSPICIOUS ACTIVITY' : 'LOOKS SAFE')
+                ? (result.verdict === 'HIGH' ? 'HIGH FRAUD RISK'
+                  : result.verdict === 'MEDIUM' ? 'SUSPICIOUS ACTIVITY'
+                  : 'LOOKS SAFE')
                 : 'Awaiting Transaction'}
             </h2>
 
             {result && (
               <>
-                <div style={{ background: '#e2e8f0', borderRadius: '99px', height: '12px', margin: '16px 0', overflow: 'hidden' }}>
+                <div style={{
+                  background: '#e2e8f0', borderRadius: '99px',
+                  height: '12px', margin: '16px 0', overflow: 'hidden'
+                }}>
                   <div style={{
                     width: `${result.risk_score}%`, height: '100%',
-                    background: result.verdict === 'HIGH' ? '#ef4444' : result.verdict === 'MEDIUM' ? '#f59e0b' : '#22c55e',
+                    background: result.verdict === 'HIGH' ? '#ef4444'
+                      : result.verdict === 'MEDIUM' ? '#f59e0b' : '#22c55e',
                     borderRadius: '99px', transition: 'width 1s ease'
                   }} />
                 </div>
                 <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px 0' }}>
                   Risk Score: {result.risk_score}/100
                 </p>
+                <p style={{ fontSize: '11px', color: '#94a3b8', margin: '0 0 16px 0' }}>
+                  Powered by IEEE-CIS Real Dataset · AUC 0.896
+                </p>
 
                 {result.triggered_rules?.length > 0 && (
                   <div style={{ textAlign: 'left', marginBottom: '16px' }}>
-                    <p style={{ fontWeight: 700, fontSize: '13px', margin: '0 0 8px 0' }}>🔍 Why we flagged this:</p>
+                    <p style={{ fontWeight: 700, fontSize: '13px', margin: '0 0 8px 0' }}>
+                      🔍 Why we flagged this:
+                    </p>
                     {result.triggered_rules.map(rule => (
                       <div key={rule.rule_id} style={{
                         background: 'white', borderRadius: '10px',
@@ -213,4 +240,14 @@ export default function App() {
       `}</style>
     </div>
   )
+}
+
+export default function App() {
+  const [showDashboard, setShowDashboard] = useState(false)
+
+  if (showDashboard) {
+    return <Dashboard />
+  }
+
+  return <LandingPage onEnterDashboard={() => setShowDashboard(true)} />
 }

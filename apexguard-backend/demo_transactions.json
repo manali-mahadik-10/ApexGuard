@@ -1,0 +1,209 @@
+{
+  "demo_transactions": [
+    {
+      "id": "TXN02987203",
+      "amount": 445.0,
+      "amount_display": "\u20b9445.00",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "W",
+      "card_type": "visa",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987240",
+      "amount": 37.098,
+      "amount_display": "\u20b937.10",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "C",
+      "card_type": "visa",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987243",
+      "amount": 37.098,
+      "amount_display": "\u20b937.10",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "C",
+      "card_type": "visa",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987245",
+      "amount": 37.098,
+      "amount_display": "\u20b937.10",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "C",
+      "card_type": "visa",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987288",
+      "amount": 155.521,
+      "amount_display": "\u20b9155.52",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "C",
+      "card_type": "visa",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987367",
+      "amount": 225.0,
+      "amount_display": "\u20b9225.00",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "R",
+      "card_type": "mastercard",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987405",
+      "amount": 90.57,
+      "amount_display": "\u20b990.57",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "C",
+      "card_type": "mastercard",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987630",
+      "amount": 12.326,
+      "amount_display": "\u20b912.33",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "C",
+      "card_type": "mastercard",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987683",
+      "amount": 124.344,
+      "amount_display": "\u20b9124.34",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "C",
+      "card_type": "mastercard",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987736",
+      "amount": 100.0,
+      "amount_display": "\u20b9100.00",
+      "is_fraud": true,
+      "label": "FRAUD",
+      "product": "W",
+      "card_type": "visa",
+      "source": "IEEE-CIS real fraud case"
+    },
+    {
+      "id": "TXN02987000",
+      "amount": 68.5,
+      "amount_display": "\u20b968.50",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "W",
+      "card_type": "discover",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987001",
+      "amount": 29.0,
+      "amount_display": "\u20b929.00",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "W",
+      "card_type": "mastercard",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987002",
+      "amount": 59.0,
+      "amount_display": "\u20b959.00",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "W",
+      "card_type": "visa",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987003",
+      "amount": 50.0,
+      "amount_display": "\u20b950.00",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "W",
+      "card_type": "mastercard",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987004",
+      "amount": 50.0,
+      "amount_display": "\u20b950.00",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "H",
+      "card_type": "mastercard",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987005",
+      "amount": 49.0,
+      "amount_display": "\u20b949.00",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "W",
+      "card_type": "visa",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987006",
+      "amount": 159.0,
+      "amount_display": "\u20b9159.00",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "W",
+      "card_type": "visa",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987007",
+      "amount": 422.5,
+      "amount_display": "\u20b9422.50",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "W",
+      "card_type": "visa",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987008",
+      "amount": 15.0,
+      "amount_display": "\u20b915.00",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "H",
+      "card_type": "visa",
+      "source": "IEEE-CIS real legitimate transaction"
+    },
+    {
+      "id": "TXN02987009",
+      "amount": 117.0,
+      "amount_display": "\u20b9117.00",
+      "is_fraud": false,
+      "label": "LEGITIMATE",
+      "product": "W",
+      "card_type": "mastercard",
+      "source": "IEEE-CIS real legitimate transaction"
+    }
+  ],
+  "stats": {
+    "fraud_samples": 10,
+    "legit_samples": 10,
+    "source": "IEEE-CIS Fraud Detection Dataset"
+  }
+}

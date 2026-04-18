@@ -1,0 +1,33 @@
+{
+  "rule_1_amount": {
+    "name": "High Value Transaction",
+    "real_threshold": 161.0,
+    "description": "Transactions above $161 match 75th percentile of real fraud cases",
+    "score_addition": 25,
+    "data_source": "IEEE-CIS Fraud Detection Dataset - 590,540 transactions",
+    "fraud_rate_above_threshold": 4.47052663728784
+  },
+  "rule_2_velocity": {
+    "name": "Transaction Velocity",
+    "real_threshold": 3,
+    "description": "3+ transactions represent real velocity pattern from dataset analysis",
+    "score_addition": 45,
+    "data_source": "IEEE-CIS C-column velocity analysis",
+    "fraud_rate_above_threshold": 6.660448878659012
+  },
+  "rule_3_escalation": {
+    "name": "Amount Escalation",
+    "real_multiplier": 1.1095303820484301,
+    "description": "Real fraud transactions average 1.1x legitimate transactions",
+    "score_addition": 35,
+    "data_source": "IEEE-CIS statistical analysis"
+  },
+  "metadata": {
+    "total_transactions_analyzed": 590540,
+    "total_fraud_cases": 20663,
+    "fraud_rate_percentage": 3.4990009144173126,
+    "analysis_date": "2026",
+    "dataset": "IEEE-CIS Fraud Detection Dataset",
+    "dataset_source": "Kaggle - IEEE Computational Intelligence Society"
+  }
+}
