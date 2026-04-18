@@ -1,0 +1,13 @@
+# Python
+apexguard-backend/venv/
+apexguard-backend/__pycache__/
+apexguard-backend/*.pyc
+apexguard-backend/model/
+apexguard-backend/data/
+
+# Node
+apexguard-frontend/node_modules/
+
+# Misc
+.env
+*.pkl
